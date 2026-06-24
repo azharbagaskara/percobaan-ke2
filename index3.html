@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pembuatan Website Pemula</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Segoe UI, sans-serif;
+}
+
+body{
+    background:#f5f5f5;
+    color:#333;
+}
+
+header{
+    background:#0f172a;
+    color:white;
+    padding:15px 30px;
+    display:flex;
+    align-items:center;
+}
+
+.logo{
+    width:50px;
+    height:50px;
+    background:white;
+    color:#0f172a;
+    border-radius:50%;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-weight:bold;
+    font-size:22px;
+    margin-right:15px;
+}
+
+.hero{
+    text-align:center;
+    padding:40px 20px;
+}
+
+.hero h1{
+    margin-bottom:10px;
+}
+
+.hero p{
+    max-width:800px;
+    margin:auto;
+    line-height:1.7;
+}
+
+.slider-container{
+    width:90%;
+    max-width:1000px;
+    margin:30px auto;
+    position:relative;
+    overflow:hidden;
+}
+
+.slider{
+    display:flex;
+    gap:15px;
+    overflow-x:auto;
+    scroll-behavior:smooth;
+    scrollbar-width:none;
+}
+
+.slider::-webkit-scrollbar{
+    display:none;
+}
+
+.slider img{
+    width:300px;
+    height:400px;
+    object-fit:cover;
+    border-radius:15px;
+    flex-shrink:0;
+    box-shadow:0 4px 15px rgba(0,0,0,.2);
+}
+
+.nav{
+    position:absolute;
+    top:50%;
+    transform:translateY(-50%);
+    background:#2563eb;
+    color:white;
+    border:none;
+    padding:12px 15px;
+    cursor:pointer;
+    border-radius:50%;
+}
+
+.prev{
+    left:10px;
+}
+
+.next{
+    right:10px;
+}
+
+.card{
+    width:90%;
+    max-width:1000px;
+    margin:30px auto;
+    background:white;
+    padding:25px;
+    border-radius:15px;
+    box-shadow:0 2px 10px rgba(0,0,0,.1);
+}
+
+.card h2{
+    margin-bottom:15px;
+}
+
+.testimoni p{
+    margin:10px 0;
+}
+
+.contact{
+    text-align:center;
+}
+
+.btn{
+    display:inline-block;
+    margin:10px;
+    padding:12px 20px;
+    background:#2563eb;
+    color:white;
+    text-decoration:none;
+    border-radius:10px;
+}
+
+footer{
+    margin-top:40px;
+    background:#0f172a;
+    color:white;
+    text-align:center;
+    padding:20px;
+}
+</style>
+
+</head>
+<body>
+
+<header>
+    <div class="logo">AV</div>
+    <h2>Pembuatan Website Pemula</h2>
+</header>
+
+<section class="hero">
+    <h1>Jasa Pembuatan Website Pemula</h1>
+
+    <p>
+        Membantu pembuatan website menggunakan HTML, CSS, dan JavaScript.
+        Cocok untuk tugas sekolah, profil organisasi, UMKM, portofolio,
+        maupun landing page sederhana dengan desain modern dan responsif.
+    </p>
+</section>
+
+<div class="slider-container">
+
+    <button class="nav prev">❮</button>
+
+    <div class="slider" id="slider">
+        <img src="gambar/6.jpeg" alt="">
+        <img src="gambar/7.jpeg" alt="">
+        <img src="gambar/8.jpeg" alt="">
+        <img src="gambar/9.jpeg" alt="">
+    </div>
+
+    <button class="nav next">❯</button>
+
+</div>
+
+<section class="card">
+    <h2>Deskripsi Pembuatan Website</h2>
+
+    <p>
+        Website dibuat sesuai kebutuhan pelanggan dengan tampilan yang
+        sederhana, rapi, dan mudah digunakan. Setiap website dirancang
+        agar responsif di HP maupun komputer sehingga nyaman digunakan
+        oleh pengunjung.
+    </p>
+</section>
+
+<section class="card testimoni">
+    <h2>Kata Klien</h2>
+
+    <p><b>Andi</b> - "Cepat dan rapi."</p>
+    <p><b>Rina</b> - "Sangat membantu."</p>
+    <p><b>Dika</b> - "Hasil memuaskan."</p>
+</section>
+
+<section class="card contact">
+    <h2>Hubungi Kami</h2>
+
+    <a href="https://wa.me/6281234567890" class="btn">
+        WhatsApp
+    </a>
+
+    <a href="https://instagram.com" class="btn">
+        Instagram
+    </a>
+
+    <a href="mailto:email@gmail.com" class="btn">
+        Email
+    </a>
+</section>
+
+<footer>
+    © 2026 AV Web Developer
+</footer>
+
+<script>
+const slider = document.getElementById("slider");
+
+document.querySelector(".next").addEventListener("click", () => {
+    slider.scrollBy({
+        left:320,
+        behavior:"smooth"
+    });
+});
+
+document.querySelector(".prev").addEventListener("click", () => {
+    slider.scrollBy({
+        left:-320,
+        behavior:"smooth"
+    });
+});
+
+// Swipe HP
+let startX = 0;
+
+slider.addEventListener("touchstart", e => {
+    startX = e.touches[0].clientX;
+});
+
+slider.addEventListener("touchend", e => {
+    let endX = e.changedTouches[0].clientX;
+
+    if(startX - endX > 50){
+        slider.scrollBy({
+            left:320,
+            behavior:"smooth"
+        });
+    }
+
+    if(endX - startX > 50){
+        slider.scrollBy({
+            left:-320,
+            behavior:"smooth"
+        });
+    }
+});
+</script>
+
+</body>
+</html>
